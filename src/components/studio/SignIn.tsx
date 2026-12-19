@@ -1,4 +1,4 @@
-import { Loader2, Plug } from "lucide-react";
+import { GraduationCap, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -59,7 +59,7 @@ export function SignIn() {
     <div className="grid min-h-[70vh] place-items-center">
       <div className="glass-panel w-full max-w-sm rounded-2xl p-6 sm:p-8">
         <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-[image:var(--gradient-brand)]">
-          <Plug className="h-5 w-5 text-primary-foreground" strokeWidth={2.4} />
+          <GraduationCap className="h-5 w-5 text-primary-foreground" strokeWidth={2.2} />
         </span>
         <h1 className="mt-4 text-center font-display text-xl font-semibold">
           {mode === "signup"
@@ -69,7 +69,7 @@ export function SignIn() {
               : "Sign in to Studio"}
         </h1>
         <p className="mt-1 text-center text-sm text-muted-foreground">
-          Make designs and mock papers, then print them.
+          Make practice papers from your notes, get your answers marked, and print.
         </p>
 
         {mode !== "reset" && (

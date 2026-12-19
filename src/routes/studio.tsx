@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
-import { FileText, Loader2, LogOut, Palette, Plug, Printer } from "lucide-react";
+import { FileText, GraduationCap, Loader2, LogOut, Palette, Printer } from "lucide-react";
 
 import { SignIn } from "@/components/studio/SignIn";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { DEMO_MODE } from "@/lib/demo";
 export const Route = createFileRoute("/studio")({
   head: () => ({
     meta: [
-      { title: "Studio — ConnectAI" },
+      { title: "Studio — AI Exam Coach" },
       {
         name: "description",
         content: "Create designs and mock papers, then send them to the printer.",
@@ -47,10 +47,10 @@ function StudioShell() {
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:px-8">
           <Link to="/" className="flex shrink-0 items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[image:var(--gradient-brand)]">
-              <Plug className="h-4 w-4 text-primary-foreground" strokeWidth={2.4} />
+              <GraduationCap className="h-4 w-4 text-primary-foreground" strokeWidth={2.2} />
             </span>
             <span className="hidden font-display font-bold tracking-tight sm:inline">
-              Connect<span className="text-gradient">AI</span> Studio
+              AI Exam <span className="text-gradient">Coach</span>
             </span>
           </Link>
 

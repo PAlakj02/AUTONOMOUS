@@ -49,7 +49,7 @@ export async function printTestPage(): Promise<void> {
     @page{size:A4;margin:20mm}body{font-family:system-ui,sans-serif;text-align:center;color:#111}
     h1{font-size:28pt;margin-top:60mm}p{font-size:14pt}.box{display:inline-block;width:25mm;height:25mm;margin:4mm}
   </style></head><body><h1>Your printer works!</h1>
-  <p>This test page was sent from ConnectAI Studio on ${new Date().toLocaleString()}.</p>
+  <p>This test page was sent from AI Exam Coach on ${new Date().toLocaleString()}.</p>
   <div><span class="box" style="background:#00a3e0"></span><span class="box" style="background:#e5007e"></span>
   <span class="box" style="background:#ffd400"></span><span class="box" style="background:#111"></span></div>
   <p>If the four squares show in colour, colour printing works too.</p></body></html>`;
