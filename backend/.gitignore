@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+app.db
+generated/*
+!generated/.gitkeep
+.venv/
+venv/
+.DS_Store
