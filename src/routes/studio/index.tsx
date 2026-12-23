@@ -14,6 +14,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { autoPrint } from "@/components/studio/AutoPrint";
 import { PrintDialog } from "@/components/studio/PrintDialog";
 import { Button } from "@/components/ui/button";
 import { api, fileUrl, type DesignRequest } from "@/lib/api";
@@ -125,6 +126,7 @@ function DesignChat() {
     setActive(null);
     qc.invalidateQueries({ queryKey: ["designs"] });
     say({ text: "Confirmed! Your print-ready file is ready.", job: out, card: "confirmed" });
+    if (await autoPrint("design", out.id)) qc.invalidateQueries({ queryKey: ["print-jobs"] });
   };
 
   const retry = async (job: DesignRequest) => {

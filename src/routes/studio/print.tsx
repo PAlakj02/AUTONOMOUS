@@ -4,6 +4,7 @@ import { FileText, Laptop, Loader2, Palette, Printer } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { AutoPrintToggle } from "@/components/studio/AutoPrint";
 import { Button } from "@/components/ui/button";
 import { api, type PrintJob } from "@/lib/api";
 import { printTestPage } from "@/lib/print";
@@ -94,6 +95,11 @@ function PrintPage() {
           >
             {testing ? <Loader2 className="animate-spin" /> : <Printer />} Print a test page
           </Button>
+          <AutoPrintToggle className="mt-4" />
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            For a hands-free demo, open Chrome with <code>--kiosk-printing</code>: prints then go
+            straight to the computer's default printer with no print window.
+          </p>
         </section>
       </aside>
     </div>

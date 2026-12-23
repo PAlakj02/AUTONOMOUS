@@ -7,7 +7,7 @@
 // Safari and phones/tablets can't reliably print a PDF from an iframe, so the
 // PDF opens in a new tab instead and the student taps Share/Print there.
 
-function needsNewTab(): boolean {
+export function needsNewTab(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent;
   const mobile =
@@ -73,8 +73,13 @@ function printInIframe(load: (frame: HTMLIFrameElement) => void): Promise<void> 
     frame.setAttribute("aria-hidden", "true");
     frame.style.cssText =
       "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+    let started = false;
     frame.onload = () => {
-      // Give the PDF viewer a moment to render before printing.
+      // Chrome also fires load for the iframe's initial blank page, which would
+      // print the document twice. Print once, after the real document loads.
+      if (started || frame.contentWindow?.location.href === "about:blank") return;
+      started = true;
+      // Give the document a moment to render before printing.
       setTimeout(() => {
         try {
           frame.contentWindow?.focus();

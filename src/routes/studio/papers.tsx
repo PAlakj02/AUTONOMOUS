@@ -15,9 +15,10 @@ import {
   Wand2,
   XCircle,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { AutoPrintToggle, autoPrint } from "@/components/studio/AutoPrint";
 import { MarkAnswers } from "@/components/studio/MarkAnswers";
 import { PrintDialog } from "@/components/studio/PrintDialog";
 import { Button } from "@/components/ui/button";
@@ -317,6 +318,7 @@ function PaperForm({ onCreated }: { onCreated: (id: string) => void }) {
           Generate mock paper
           {selected.size > 0 && ` from ${selected.size} file${selected.size === 1 ? "" : "s"}`}
         </Button>
+        <AutoPrintToggle />
       </form>
     </section>
   );
@@ -360,6 +362,19 @@ function PaperView({ id, onOpenPaper }: { id: string; onOpenPaper: (id: string) 
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
+  // Auto-print only when we watched this paper finish, not when opening an old one.
+  const lastStatus = useRef<PaperStatus | undefined>(undefined);
+  const status = paper.data?.status;
+  useEffect(() => {
+    const prev = lastStatus.current;
+    lastStatus.current = status;
+    if (status === "ready" && prev && IN_PROGRESS.includes(prev)) {
+      void autoPrint("paper", id).then((ok) => {
+        if (ok) void qc.invalidateQueries({ queryKey: ["print-jobs"] });
+      });
+    }
+  }, [status, id, qc]);
 
   const p = paper.data;
   if (!p) {
